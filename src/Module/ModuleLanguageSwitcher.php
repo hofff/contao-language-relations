@@ -138,7 +138,6 @@ class ModuleLanguageSwitcher extends Module
 
         $params = $this->getRequestParams($currentPage);
 
-        $forceLanguage = System::getContainer()->getParameter('contao.legacy_routing');
         $items = [];
         foreach ($relatedPages as $rootPageID => $page) {
             assert($page instanceof PageModel);
@@ -146,7 +145,7 @@ class ModuleLanguageSwitcher extends Module
             $language = strtolower($page->rootLanguage);
 
             try {
-                $url = $page->getFrontendUrl($params, $forceLanguage ? $language : null);
+                $url = $page->getFrontendUrl($params);
             } catch (RouteParametersException $exception) {
                 $url = '';
             } catch (ResourceNotFoundException $exception) {
