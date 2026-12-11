@@ -286,6 +286,7 @@ SQL;
             static::$pageCache[$value]                  = $page->row();
             static::$pageCache[$value]['rootIdSorting'] = QueryUtil::query(
                 'SELECT sorting FROM tl_page WHERE id = ?',
+                null,
                 [static::$pageCache[$value]['rootId']]
             )->sorting;
         }

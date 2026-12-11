@@ -91,7 +91,7 @@ class GroupDCA
                     $wildcards = rtrim(str_repeat('?,', count($roots)), ',');
                     $result    = Database::getInstance()->prepare(
                         'SELECT id FROM tl_page WHERE hofff_root_page_id IN (' . $wildcards . ') AND type != \'root\''
-                    )->execute(...$roots);
+                    )->execute(...array_values($roots));
                     $ids       = $result->fetchEach('id');
                 }
 
@@ -220,7 +220,7 @@ SQL;
         $wildcards = rtrim(str_repeat('?,', count($roots)), ',');
         $sql       = 'UPDATE tl_page SET hofff_language_relations_group_id=? WHERE id IN (' . $wildcards . ')';
         array_unshift($roots, $dataContainer->id);
-        Database::getInstance()->prepare($sql)->execute(...$roots);
+        Database::getInstance()->prepare($sql)->execute(...array_values($roots));
     }
 
     /**
