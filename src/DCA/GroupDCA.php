@@ -91,7 +91,7 @@ class GroupDCA
                     $wildcards = rtrim(str_repeat('?,', count($roots)), ',');
                     $result    = Database::getInstance()->prepare(
                         'SELECT id FROM tl_page WHERE hofff_root_page_id IN (' . $wildcards . ') AND type != \'root\''
-                    )->execute($roots);
+                    )->execute(...$roots);
                     $ids       = $result->fetchEach('id');
                 }
 
@@ -105,7 +105,7 @@ class GroupDCA
             return;
         }
 
-        $sessionService = System::getContainer()->get('session');
+        $sessionService = System::getContainer()->get('request_stack')->getSession(); // the "session" service was removed in Symfony 6
         assert($sessionService instanceof SessionInterface);
 
         $session                       = $sessionService->all();
@@ -220,7 +220,7 @@ SQL;
         $wildcards = rtrim(str_repeat('?,', count($roots)), ',');
         $sql       = 'UPDATE tl_page SET hofff_language_relations_group_id=? WHERE id IN (' . $wildcards . ')';
         array_unshift($roots, $dataContainer->id);
-        Database::getInstance()->prepare($sql)->execute($roots);
+        Database::getInstance()->prepare($sql)->execute(...$roots);
     }
 
     /**

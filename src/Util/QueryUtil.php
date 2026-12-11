@@ -26,7 +26,7 @@ class QueryUtil
     {
         $placeholders === null || $sql = vsprintf($sql, $placeholders);
 
-        return Database::getInstance()->prepare($sql)->execute($params);
+        return Database::getInstance()->prepare($sql)->execute(...($params ?? []));
     }
 
     /**
@@ -39,7 +39,7 @@ class QueryUtil
     {
         $placeholders === null || $sql = vsprintf($sql, $placeholders);
 
-        return Database::getInstance()->prepare($sql)->execute($params);
+        return Database::getInstance()->prepare($sql)->execute(...($params ?? []));
     }
 
     /**

@@ -6,7 +6,7 @@ use Hofff\Contao\LanguageRelations\DCA\GroupDCA;
 
 $GLOBALS['TL_DCA']['tl_hofff_language_relations_group'] = [
     'config' => [
-        'dataContainer'     => 'Table',
+        'dataContainer'     => \Contao\DC_Table::class,
         'onsubmit_callback' => [
             [
                 GroupDCA::class,
