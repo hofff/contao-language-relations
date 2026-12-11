@@ -74,7 +74,10 @@ class ModuleLanguageSwitcher extends Module
      */
     public function generate(): string
     {
-        if (defined('TL_MODE') && TL_MODE === 'BE') {
+        // TL_MODE was removed in Contao 5
+        $container = System::getContainer();
+        $request   = $container->get('request_stack')->getCurrentRequest();
+        if ($request && $container->get('contao.routing.scope_matcher')->isBackendRequest($request)) {
             $tpl           = new BackendTemplate('be_wildcard');
             $tpl->wildcard = '### LANGUAGE SWITCHER ###';
             $tpl->title    = $this->headline;
