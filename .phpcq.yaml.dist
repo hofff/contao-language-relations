@@ -24,6 +24,13 @@ phpcq:
     phpcs:
       version: ^1.0
       signed: false
+      requirements:
+        phpcs:
+          version: ^3.7
+          signed: false
+        phpcbf:
+          version: ^3.7
+          signed: false
     composer-normalize:
       version: ^1.0
       signed: false
