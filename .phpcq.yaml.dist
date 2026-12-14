@@ -9,6 +9,9 @@ phpcq:
     composer-require-checker:
       version: ^1.0
       signed: false
+      requirements:
+        composer-require-checker:
+          signed: false
     phpmd:
       version: ^1.0
       signed: false
@@ -18,9 +21,15 @@ phpcq:
     phpcpd:
       version: ^1.0
       signed: false
+      requirements:
+        phpcpd:
+          signed: false
     phploc:
       version: ^1.0
       signed: false
+      requirements:
+        phploc:
+          signed: false
     phpcs:
       version: ^1.0
       signed: false
@@ -34,9 +43,15 @@ phpcq:
     composer-normalize:
       version: ^1.0
       signed: false
+      requirements:
+        composer-normalize:
+          signed: false
     psalm:
       version: ^1.0
       signed: false
+      requirements:
+        psalm:
+          signed: false
   trusted-keys:
     # sb@sebastian-bergmann.de
     - 4AA394086372C20A
