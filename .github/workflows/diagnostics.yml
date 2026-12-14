@@ -45,6 +45,12 @@ jobs:
           path: ~/.cache/composer
           key: ${{ runner.os }}-build-${{ env.cache-name }}
 
+      # TEMPORARY: the Contao 5 versions are not released yet, so resolve them from the feature branches of the forks.
+      # Remove this step as soon as the dependencies are tagged.
+      - name: Use Contao 5 branches of the dependencies
+        run: |
+          composer config repositories.selectri vcs https://github.com/zonky2/contao-selectri
+
       - name: Install composer dependencies
         run: composer install
 
