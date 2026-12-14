@@ -23,6 +23,7 @@ use function array_filter;
 use function array_map;
 use function array_unique;
 use function array_unshift;
+use function array_values;
 use function assert;
 use function count;
 use function rtrim;
@@ -105,7 +106,8 @@ class GroupDCA
             return;
         }
 
-        $sessionService = System::getContainer()->get('request_stack')->getSession(); // the "session" service was removed in Symfony 6
+        // The "session" service was removed in Symfony 6.
+        $sessionService = System::getContainer()->get('request_stack')->getSession();
         assert($sessionService instanceof SessionInterface);
 
         $session                       = $sessionService->all();

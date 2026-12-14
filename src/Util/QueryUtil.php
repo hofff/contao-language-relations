@@ -9,6 +9,7 @@ use Contao\Database\Result;
 use Contao\Database\Statement;
 
 use function array_filter;
+use function array_values;
 use function count;
 use function rtrim;
 use function str_repeat;
