@@ -54,6 +54,10 @@ jobs:
       - name: Install composer dependencies
         run: composer install
 
+      # Undo the temporary repository entries so that the normalize check sees the committed composer.json.
+      - name: Restore composer.json
+        run: git checkout -- composer.json
+
       - name: Cache vendor directory of phpcq tool runner
         uses: actions/cache@v5
         env:
