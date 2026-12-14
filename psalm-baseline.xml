@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="6.21.4@72023213487628df0bc5b2e02d68cbac614b7ef5">
+  <file src="src/ContaoManager/Plugin.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function getBundles(ParserInterface $parser): array]]></code>
+    </MissingOverrideAttribute>
+    <UnusedClass>
+      <code><![CDATA[Plugin]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/DCA/ArticleDCA.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[addArticleTranslationHeaderCss]]></code>
+      <code><![CDATA[addArticleTranslationLinks]]></code>
+      <code><![CDATA[addArticleTranslations]]></code>
+      <code><![CDATA[getLinkedArticles]]></code>
+      <code><![CDATA[getTranslationArticles]]></code>
+      <code><![CDATA[returnEmptyString]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/DCA/GroupDCA.php">
+    <InvalidArgument>
+      <code><![CDATA[Input::get('hofff_language_relations_id')]]></code>
+    </InvalidArgument>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[getRootsOptions]]></code>
+      <code><![CDATA[groupGroup]]></code>
+      <code><![CDATA[keyEditRelations]]></code>
+      <code><![CDATA[keySelectriAJAXCallback]]></code>
+      <code><![CDATA[labelGroup]]></code>
+      <code><![CDATA[loadRoots]]></code>
+      <code><![CDATA[onsubmitGroup]]></code>
+      <code><![CDATA[saveRoots]]></code>
+    </PossiblyUnusedMethod>
+    <PossiblyUnusedParam>
+      <code><![CDATA[$field]]></code>
+      <code><![CDATA[$group]]></code>
+      <code><![CDATA[$mode]]></code>
+      <code><![CDATA[$value]]></code>
+    </PossiblyUnusedParam>
+    <TooManyArguments>
+      <code><![CDATA[execute]]></code>
+      <code><![CDATA[execute]]></code>
+      <code><![CDATA[execute]]></code>
+      <code><![CDATA[execute]]></code>
+    </TooManyArguments>
+  </file>
+  <file src="src/DCA/PageDCA.php">
+    <InvalidReturnStatement>
+      <code><![CDATA[$return]]></code>
+    </InvalidReturnStatement>
+    <InvalidReturnType>
+      <code><![CDATA[string[]]]></code>
+    </InvalidReturnType>
+    <PossiblyInvalidArgument>
+      <code><![CDATA[$value]]></code>
+    </PossiblyInvalidArgument>
+    <PossiblyInvalidOperand>
+      <code><![CDATA[$value]]></code>
+    </PossiblyInvalidOperand>
+    <PossiblyNullArgument>
+      <code><![CDATA[Input::get('id')]]></code>
+      <code><![CDATA[Input::get('id')]]></code>
+      <code><![CDATA[Input::get('id')]]></code>
+    </PossiblyNullArgument>
+    <PossiblyNullArrayOffset>
+      <code><![CDATA[$return]]></code>
+    </PossiblyNullArrayOffset>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+      <code><![CDATA[addPageTranslationLinks]]></code>
+      <code><![CDATA[getLinkedPages]]></code>
+      <code><![CDATA[getTranslationPages]]></code>
+      <code><![CDATA[hookLoadDataContainer]]></code>
+      <code><![CDATA[inputFieldCallbackPageInfo]]></code>
+      <code><![CDATA[oncopyCallback]]></code>
+      <code><![CDATA[returnEmptyString]]></code>
+    </PossiblyUnusedMethod>
+    <RiskyCast>
+      <code><![CDATA[$value]]></code>
+      <code><![CDATA[Input::get('id')]]></code>
+      <code><![CDATA[Input::get('id')]]></code>
+    </RiskyCast>
+    <UndefinedMagicPropertyFetch>
+      <code><![CDATA[$dataContainer->activeRecord]]></code>
+    </UndefinedMagicPropertyFetch>
+    <UnusedVariable>
+      <code><![CDATA[$result]]></code>
+    </UnusedVariable>
+  </file>
+  <file src="src/DCA/RelationsDCABuilder.php">
+    <PossiblyUnusedParam>
+      <code><![CDATA[$item]]></code>
+      <code><![CDATA[$value]]></code>
+    </PossiblyUnusedParam>
+    <PossiblyUnusedReturnValue>
+      <code><![CDATA[string]]></code>
+      <code><![CDATA[string]]></code>
+    </PossiblyUnusedReturnValue>
+    <UndefinedMagicPropertyFetch>
+      <code><![CDATA[$dataContainer->activeRecord]]></code>
+    </UndefinedMagicPropertyFetch>
+    <UnusedMethodCall>
+      <code><![CDATA[setAccessible]]></code>
+    </UnusedMethodCall>
+  </file>
+  <file src="src/DCA/RelationsDCABuilderConfig.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[setSelectriDataFactoryConfiguratorCallback]]></code>
+      <code><![CDATA[setSelectriNodeContentTemplate]]></code>
+      <code><![CDATA[setSelectriNodeLabelTemplate]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Database/Schema.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/DependencyInjection/HofffContaoLanguageRelationsExtension.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function load(array $configs, ContainerBuilder $container): void]]></code>
+    </MissingOverrideAttribute>
+    <UnusedClass>
+      <code><![CDATA[HofffContaoLanguageRelationsExtension]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/EventListener/SqlCommandsListener.php">
+    <UnusedClass>
+      <code><![CDATA[SqlCommandsListener]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/LanguageRelations.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[createIntermediateRelations]]></code>
+      <code><![CDATA[createReflectionRelations]]></code>
+      <code><![CDATA[createRelations]]></code>
+      <code><![CDATA[deleteRelationsFrom]]></code>
+      <code><![CDATA[deleteRelationsToRoot]]></code>
+      <code><![CDATA[getPagesRelatedTo]]></code>
+      <code><![CDATA[getRelations]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Migration/ViewsMigration.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function run(): MigrationResult]]></code>
+      <code><![CDATA[public function shouldRun(): bool]]></code>
+    </MissingOverrideAttribute>
+    <UnusedClass>
+      <code><![CDATA[ViewsMigration]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Module/ModuleLanguageSwitcher.php">
+    <DeprecatedMethod>
+      <code><![CDATA[getFrontendUrl]]></code>
+    </DeprecatedMethod>
+    <MissingOverrideAttribute>
+      <code><![CDATA[protected function compile(): void]]></code>
+      <code><![CDATA[public function generate(): string]]></code>
+    </MissingOverrideAttribute>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[__construct]]></code>
+    </PossiblyUnusedMethod>
+    <UndefinedThisPropertyFetch>
+      <code><![CDATA[$this->Template]]></code>
+    </UndefinedThisPropertyFetch>
+  </file>
+  <file src="src/Relations.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getRelationView]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Util/EnvironmentProxy.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[getCache]]></code>
+      <code><![CDATA[setCache]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="src/Util/StringUtil.php">
+    <InvalidNullableReturnType>
+      <code><![CDATA[string]]></code>
+    </InvalidNullableReturnType>
+    <NullableReturnStatement>
+      <code><![CDATA[preg_replace_callback('/((?>[^\t\n\r]*))((?>\t+))/m', static function ($matches) use ($width) {
+            $align  = strlen($matches[1]) % $width;
+            $spaces = strlen($matches[2]) * $width;
+
+            return $matches[1] . str_repeat(' ', $spaces - $align);
+        }, $string)]]></code>
+    </NullableReturnStatement>
+    <UnusedClass>
+      <code><![CDATA[StringUtil]]></code>
+    </UnusedClass>
+  </file>
+  <file src="src/Widget/TextOptionsWidget.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function __set($strKey, $varValue): void]]></code>
+      <code><![CDATA[public function generate(): string]]></code>
+    </MissingOverrideAttribute>
+  </file>
+</files>
