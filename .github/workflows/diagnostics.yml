@@ -45,18 +45,20 @@ jobs:
           path: ~/.cache/composer
           key: ${{ runner.os }}-build-${{ env.cache-name }}
 
-      # TEMPORARY: the Contao 5 versions are not released yet, so resolve them from the feature branches of the forks.
+      # TEMPORARY: the Contao 5 versions are not released yet, so resolve them from the feature branches of the forks
+      # using a copy of composer.json (the committed composer.json and its normalization stay untouched).
       # Remove this step as soon as the dependencies are tagged.
       - name: Use Contao 5 branches of the dependencies
+        env:
+          COMPOSER: composer.ci.json
         run: |
+          cp composer.json composer.ci.json
           composer config repositories.selectri vcs https://github.com/zonky2/contao-selectri
 
       - name: Install composer dependencies
+        env:
+          COMPOSER: composer.ci.json
         run: composer install
-
-      # Undo the temporary repository entries so that the normalize check sees the committed composer.json.
-      - name: Restore composer.json
-        run: git checkout -- composer.json
 
       - name: Cache vendor directory of phpcq tool runner
         uses: actions/cache@v5
