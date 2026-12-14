@@ -40,7 +40,7 @@
     "php": "^8.1",
     "ext-intl": "*",
     "contao/core-bundle": "^5.3",
-    "doctrine/dbal": "^3.3",
+    "doctrine/dbal": "^3.6",
     "hofff/contao-root-relations": "^3.0",
     "hofff/contao-selectri": "^5.0@dev",
     "menatwork/contao-multicolumnwizard-bundle": "^3.4",
@@ -48,7 +48,8 @@
     "symfony/dependency-injection": "^6.4",
     "symfony/filesystem": "^6.4",
     "symfony/http-foundation": "^6.4",
-    "symfony/http-kernel": "^6.4"
+    "symfony/http-kernel": "^6.4",
+    "symfony/routing": "^6.4"
   },
   "require-dev": {
     "contao/manager-plugin": "^2.1",
@@ -65,10 +66,10 @@
   },
   "config": {
     "allow-plugins": {
+      "contao-community-alliance/composer-plugin": true,
       "contao-components/installer": false,
       "contao/manager-plugin": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "contao-community-alliance/composer-plugin": true,
       "php-http/discovery": true
     }
   },

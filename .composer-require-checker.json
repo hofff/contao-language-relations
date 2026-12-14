@@ -17,6 +17,7 @@
     "Contao\\FaqModel",
     "Contao\\FaqCategoryModel",
     "TL_MODE",
+    "BE_USER_LOGGED_IN",
     "Hofff\\Contao\\SocialTags\\Data\\Data",
     "Hofff\\Contao\\SocialTags\\Data\\Extractor\\AbstractExtractor",
     "Hofff\\Contao\\SocialTags\\Data\\OpenGraph\\OpenGraphImageData",
