@@ -60,6 +60,9 @@ jobs:
           COMPOSER: composer.ci.json
         run: composer install
 
+      - name: Run unit tests
+        run: vendor/bin/phpunit
+
       - name: Cache vendor directory of phpcq tool runner
         uses: actions/cache@v5
         env:
