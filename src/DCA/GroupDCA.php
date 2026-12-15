@@ -23,6 +23,7 @@ use function array_filter;
 use function array_map;
 use function array_unique;
 use function array_unshift;
+use function array_values;
 use function assert;
 use function count;
 use function rtrim;
@@ -91,7 +92,7 @@ class GroupDCA
                     $wildcards = rtrim(str_repeat('?,', count($roots)), ',');
                     $result    = Database::getInstance()->prepare(
                         'SELECT id FROM tl_page WHERE hofff_root_page_id IN (' . $wildcards . ') AND type != \'root\''
-                    )->execute($roots);
+                    )->execute(...array_values($roots));
                     $ids       = $result->fetchEach('id');
                 }
 
@@ -105,7 +106,8 @@ class GroupDCA
             return;
         }
 
-        $sessionService = System::getContainer()->get('session');
+        // The "session" service was removed in Symfony 6.
+        $sessionService = System::getContainer()->get('request_stack')->getSession();
         assert($sessionService instanceof SessionInterface);
 
         $session                       = $sessionService->all();
@@ -220,7 +222,7 @@ SQL;
         $wildcards = rtrim(str_repeat('?,', count($roots)), ',');
         $sql       = 'UPDATE tl_page SET hofff_language_relations_group_id=? WHERE id IN (' . $wildcards . ')';
         array_unshift($roots, $dataContainer->id);
-        Database::getInstance()->prepare($sql)->execute($roots);
+        Database::getInstance()->prepare($sql)->execute(...array_values($roots));
     }
 
     /**

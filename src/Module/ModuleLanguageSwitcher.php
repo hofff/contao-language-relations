@@ -74,7 +74,10 @@ class ModuleLanguageSwitcher extends Module
      */
     public function generate(): string
     {
-        if (defined('TL_MODE') && TL_MODE === 'BE') {
+        // TL_MODE was removed in Contao 5
+        $container = System::getContainer();
+        $request   = $container->get('request_stack')->getCurrentRequest();
+        if ($request && $container->get('contao.routing.scope_matcher')->isBackendRequest($request)) {
             $tpl           = new BackendTemplate('be_wildcard');
             $tpl->wildcard = '### LANGUAGE SWITCHER ###';
             $tpl->title    = $this->headline;
@@ -135,7 +138,6 @@ class ModuleLanguageSwitcher extends Module
 
         $params = $this->getRequestParams($currentPage);
 
-        $forceLanguage = System::getContainer()->getParameter('contao.legacy_routing');
         $items = [];
         foreach ($relatedPages as $rootPageID => $page) {
             assert($page instanceof PageModel);
@@ -143,7 +145,7 @@ class ModuleLanguageSwitcher extends Module
             $language = strtolower($page->rootLanguage);
 
             try {
-                $url = $page->getFrontendUrl($params, $forceLanguage ? $language : null);
+                $url = $page->getFrontendUrl($params);
             } catch (RouteParametersException $exception) {
                 $url = '';
             } catch (ResourceNotFoundException $exception) {

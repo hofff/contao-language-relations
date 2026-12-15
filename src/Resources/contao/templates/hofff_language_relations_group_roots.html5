@@ -9,7 +9,7 @@
         <a href="contao?do=hofff_language_relations_group&key=editRelations&roots=<?= $groupRoot['id']; ?>"
             title="<?= $GLOBALS['TL_LANG']['tl_hofff_language_relations_group']['editRelations']; ?>"
         >
-          <?= \Image::getHtml('bundles/hofffcontaolanguagerelations/images/relation.png'); ?>
+          <?= \Contao\Image::getHtml('bundles/hofffcontaolanguagerelations/images/relation.png'); ?>
         </a>
 
         <a href="contao?do=hofff_language_relations_group&key=editRelations&roots=<?= $groupRoot['id']; ?>&filter=incomplete"
@@ -20,7 +20,7 @@
             class="disabled"
 <?php endif; ?>
         >
-          <?= \Image::getHtml('bundles/hofffcontaolanguagerelations/images/relation-incomplete.png'); ?>
+          <?= \Contao\Image::getHtml('bundles/hofffcontaolanguagerelations/images/relation-incomplete.png'); ?>
         </a>
 
         <a href="contao?do=hofff_language_relations_group&key=editRelations&roots=<?= $groupRoot['id']; ?>&filter=ambiguous"
@@ -31,7 +31,7 @@
             class="disabled"
 <?php endif; ?>
         >
-          <?= \Image::getHtml('bundles/hofffcontaolanguagerelations/images/relation-ambiguous.png'); ?>
+          <?= \Contao\Image::getHtml('bundles/hofffcontaolanguagerelations/images/relation-ambiguous.png'); ?>
         </a>
 
         <span class="hofff-language">[<?= $groupRoot['language']; ?>]</span> <?= $groupRoot['title']; ?>

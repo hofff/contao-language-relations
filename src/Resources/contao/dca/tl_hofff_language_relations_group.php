@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
+use Contao\DC_Table;
 use Hofff\Contao\LanguageRelations\DCA\GroupDCA;
 
 $GLOBALS['TL_DCA']['tl_hofff_language_relations_group'] = [
     'config' => [
-        'dataContainer'     => 'Table',
+        'dataContainer'     => DC_Table::class,
         'onsubmit_callback' => [
             [
                 GroupDCA::class,

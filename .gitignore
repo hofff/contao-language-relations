@@ -10,3 +10,6 @@
 !.phpcq.yaml.dist
 !/.github
 !/psalm.xml
+/src/.installed/
+!/tests/
+!phpunit.xml.dist

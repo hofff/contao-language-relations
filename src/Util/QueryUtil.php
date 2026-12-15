@@ -9,6 +9,7 @@ use Contao\Database\Result;
 use Contao\Database\Statement;
 
 use function array_filter;
+use function array_values;
 use function count;
 use function rtrim;
 use function str_repeat;
@@ -26,7 +27,7 @@ class QueryUtil
     {
         $placeholders === null || $sql = vsprintf($sql, $placeholders);
 
-        return Database::getInstance()->prepare($sql)->execute($params);
+        return Database::getInstance()->prepare($sql)->execute(...array_values($params ?? []));
     }
 
     /**
@@ -39,7 +40,7 @@ class QueryUtil
     {
         $placeholders === null || $sql = vsprintf($sql, $placeholders);
 
-        return Database::getInstance()->prepare($sql)->execute($params);
+        return Database::getInstance()->prepare($sql)->execute(...array_values($params ?? []));
     }
 
     /**
